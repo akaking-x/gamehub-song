@@ -8,6 +8,4 @@ const instanceSchema = new mongoose.Schema({
   active: { type: Boolean, default: true },
 }, { timestamps: true });
 
-instanceSchema.index({ subdomainPunycode: 1 });
-
 module.exports = mongoose.model('Instance', instanceSchema);

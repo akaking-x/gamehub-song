@@ -9,16 +9,19 @@ RUN git clone --depth 1 ${GAMEHUB_REPO} gamehub24
 
 WORKDIR /build/gamehub24/server
 RUN npm install
+RUN npm run build
 
 FROM node:20-alpine
 
 WORKDIR /app
 
-COPY --from=builder /build/gamehub24/server /app
+COPY --from=builder /build/gamehub24/server/dist ./dist
+COPY --from=builder /build/gamehub24/server/node_modules ./node_modules
+COPY --from=builder /build/gamehub24/server/package.json ./
 
 ENV NODE_ENV=production
 ENV PORT=3001
 
 EXPOSE 3001
 
-CMD ["node", "index.js"]
+CMD ["node", "dist/server.js"]
