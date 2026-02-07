@@ -1,4 +1,4 @@
-FROM node:18-alpine AS builder
+FROM node:20-alpine AS builder
 
 ARG GAMEHUB_REPO=https://github.com/HoangTran0410/gamehub24.git
 
@@ -10,7 +10,7 @@ RUN git clone --depth 1 ${GAMEHUB_REPO} gamehub24
 WORKDIR /build/gamehub24/server
 RUN npm install
 
-FROM node:18-alpine
+FROM node:20-alpine
 
 WORKDIR /app
 
