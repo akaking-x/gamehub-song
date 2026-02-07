@@ -8,7 +8,7 @@ WORKDIR /build
 RUN git clone --depth 1 ${GAMEHUB_REPO} gamehub24
 
 WORKDIR /build/gamehub24/client
-RUN npm ci
+RUN npm install
 ENV VITE_SOCKET_URL=/
 RUN npm run build
 

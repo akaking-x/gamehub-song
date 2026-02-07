@@ -8,7 +8,7 @@ WORKDIR /build
 RUN git clone --depth 1 ${GAMEHUB_REPO} gamehub24
 
 WORKDIR /build/gamehub24/server
-RUN npm ci
+RUN npm install
 
 FROM node:18-alpine
 
