@@ -4,7 +4,7 @@ const Instance = require('../models/Instance');
 const router = Router();
 
 // GET /api/check-subdomain?subdomain=xxx
-// Used by nginx auth_request - returns 200 if active, 403 if inactive, 404 if not found
+// Used by nginx auth_request - returns 200 if active, 403 if inactive/not found
 router.get('/check-subdomain', async (req, res) => {
   try {
     const { subdomain } = req.query;
@@ -20,7 +20,7 @@ router.get('/check-subdomain', async (req, res) => {
     });
 
     if (!instance) {
-      return res.status(404).end();
+      return res.status(403).end();
     }
 
     if (!instance.active) {
