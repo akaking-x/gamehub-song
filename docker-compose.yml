@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - internal
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  admin:
+    build: ./admin
+    restart: unless-stopped
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/gamehub-admin
+      - JWT_SECRET=${JWT_SECRET}
+      - DEFAULT_PASSWORD_B64=${DEFAULT_PASSWORD_B64}
+      - DOMAIN=${DOMAIN:-xn--m-phng-6zb4190dsfa.vn}
+    depends_on:
+      - mongodb
+    networks:
+      - internal
+
+  gamehub-server:
+    build:
+      context: ./gamehub-server
+      args:
+        - GAMEHUB_REPO=${GAMEHUB_REPO:-https://github.com/HoangTran0410/gamehub24.git}
+    restart: unless-stopped
+    networks:
+      - internal
+
+  nginx:
+    build:
+      context: ./nginx
+      args:
+        - GAMEHUB_REPO=${GAMEHUB_REPO:-https://github.com/HoangTran0410/gamehub24.git}
+    restart: unless-stopped
+    ports:
+      - "8899:80"
+    depends_on:
+      - admin
+      - gamehub-server
+    networks:
+      - internal
+
+volumes:
+  mongo-data:
+
+networks:
+  internal:
+    driver: bridge
